@@ -40,7 +40,7 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Categorized & Clean UI** — Separate tabs for **Weapon Skills**, **Armor Skills**, **Active** skills, and **Show Both** (Weapon on top, Armor on bottom), complete with live search and a 3-column compact card layout.
 - **Official Descriptions & Tooltips** — Fetches in-game skill descriptions (`_Explain`) and shows vanilla per-level progression (`Lv.1 -> Lv.Max`) when hovering over any slider.
 - **Readable Font Scaling** — Built-in font size controls (`-` / `+`) with automatic UI scale compensation.
-- **Seamless Auto-Save** — Automatically persists enabled skills, slider values, and UI preferences to `reframework/data/HerosSkillTweaks.json` without needing a manual save button.
+- **Seamless Auto-Save** — Automatically persists enabled skills, slider values, and UI preferences to `reframework/data/XerocsSkillTweak.json` without needing a manual save button.
 
 ### Requirements
 - **Game:** Monster Hunter Wilds (PC / Steam)
@@ -48,8 +48,8 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None (`_CatLib` optional for CJK/Unicode font scaling)
 
 ### Quick Installation
-1. Download [`HerosSkillTweaks.lua`](./xerocs-skill-tweak/reframework/autorun/HerosSkillTweaks.lua).
-2. Place it into `<GameFolder>/reframework/autorun/HerosSkillTweaks.lua`.
+1. Download [`XerocsSkillTweak.lua`](./xerocs-skill-tweak/reframework/autorun/XerocsSkillTweak.lua).
+2. Place it into `<GameFolder>/reframework/autorun/XerocsSkillTweak.lua`.
 3. Launch the game, load your save, and press `Insert` -> **Script Generated UI** -> **Xeroc's Skill Tweak** -> **Open Tweaks Window**.
 
 📁 Source & Details: [`xerocs-skill-tweak/`](./xerocs-skill-tweak)

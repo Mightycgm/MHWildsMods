@@ -1033,11 +1033,11 @@ local function save_config()
     save["is_window_open"] = ui_state.is_window_open
     save["font_size"] = ui_state.font_size
     save["view_mode"] = ui_state.view_mode
-    json.dump_file("HerosSkillTweaks.json", save)
+    json.dump_file("XerocsSkillTweak.json", save)
 end
 
 local function load_config()
-    local data = json.load_file("HerosSkillTweaks.json")
+    local data = json.load_file("XerocsSkillTweak.json")
     if not data then return end
 
     for key, value in pairs(data) do
