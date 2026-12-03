@@ -82,6 +82,32 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 
 ---
 
+## 4. Element Phial Stun (`element-phial-stun`)
+
+### What is it?
+**Element Phial Stun** is a REFramework Lua mod for **Charge Blade** that lets **Element Phials** inflict **Stun (KO)** and **Exhaust** damage like Impact Phials—without sacrificing elemental phial damage or tail-cutting (Severing) capability.
+
+### Key Features
+- **Dual Elemental + KO Phials** — Remaps Charge Blade shell colliders (`app.mcShellPlWp09`) to enable native KO calculation while enforcing `_UseStatusAttrPower` and `_StatusAttrRate` so full elemental damage is preserved alongside Stun and Exhaust.
+- **Preserves Severing (Tail Cuts)** — Keeps weapon sword/axe slashes and Power Axe (Savage Axe) ticks as Slash (`_ActionType = 0`), allowing tail cuts while building KO on head hits.
+- **Full Moveset Support & Per-Action Tuning** — Covers SAED, AED, Follow-up Discharge, ED1/ED2, Sword & Shield bursts, and Power Axe ticks with individual base Stun/Exhaust sliders and global multipliers (`1.2x` default KO multiplier).
+- **In-Game REFramework UI** — Adjust Stun, Element, and Exhaust multipliers or toggle Power Axe stun in real time from REFramework's Script Generated UI.
+- **Persistent Configuration** — Automatically saves settings to `reframework/data/ElementPhialStun.json`.
+
+### Requirements
+- **Game:** Monster Hunter Wilds (PC / Steam)
+- **Mod Loader:** [REFramework](https://github.com/praydog/REFramework-nightly/releases) (Nightly / MHWilds build)
+- **Dependencies:** None
+
+### Quick Installation
+1. Download [`ElementPhialStun.lua`](./element-phial-stun/reframework/autorun/ElementPhialStun.lua).
+2. Place it into `<GameFolder>/reframework/autorun/ElementPhialStun.lua`.
+3. Launch the game and press `Insert` -> **Script Generated UI** -> **Element Phial Stun (Charge Blade)** to configure.
+
+📁 Source & Details: [`element-phial-stun/`](./element-phial-stun)
+
+---
+
 ## General Installation
 
 All REFramework Lua mods in this repository follow the standard `reframework/autorun/` layout:
