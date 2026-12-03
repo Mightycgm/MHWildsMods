@@ -56,6 +56,32 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 
 ---
 
+## 3. Bow Basic Coatings (`bow-basic-coatings`)
+
+### What is it?
+**Bow Basic Coatings** is a lightweight REFramework Lua mod that lets **every Bow** use all three basic coatings—**Close-range**, **Power**, and **Pierce**—while keeping **status coatings** (Sleep, Paralysis, Poison, Blast, Exhaust) exclusive to the bows that natively support them.
+
+### Key Features
+- **All Basic Coatings Unlocked** — Enables Close-range (`CLOSE`), Power (`STRONG`), and Pierce (`PENETRATE`) coatings on any bow regardless of its native coating list.
+- **Preserves Status Coatings** — Does not alter Sleep, Paralysis, Poison, Blast, or Exhaust coatings, keeping weapon identity intact.
+- **Player-Only & Non-Destructive** — Operates purely in runtime memory for the local player (`is_master_player`) without modifying save data or game files.
+- **In-Game REFramework UI** — Individually toggle Close-range, Power, and Pierce coatings anytime from REFramework's Script Generated UI.
+- **Persistent Configuration** — Automatically saves preferences to `reframework/data/BowBasicCoatings.json`.
+
+### Requirements
+- **Game:** Monster Hunter Wilds (PC / Steam)
+- **Mod Loader:** [REFramework](https://github.com/praydog/REFramework-nightly/releases) (Nightly / MHWilds build)
+- **Dependencies:** None
+
+### Quick Installation
+1. Download [`BowBasicCoatings.lua`](./bow-basic-coatings/reframework/autorun/BowBasicCoatings.lua).
+2. Place it into `<GameFolder>/reframework/autorun/BowBasicCoatings.lua`.
+3. Launch the game and press `Insert` -> **Script Generated UI** -> **Bow Basic Coatings** to toggle each coating.
+
+📁 Source & Details: [`bow-basic-coatings/`](./bow-basic-coatings)
+
+---
+
 ## General Installation
 
 All REFramework Lua mods in this repository follow the standard `reframework/autorun/` layout:
