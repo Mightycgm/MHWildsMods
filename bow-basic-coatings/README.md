@@ -12,9 +12,9 @@ Enables all **basic coatings** (**Close-range**, **Power**, and **Pierce**) on e
 Copy `reframework/autorun/BowBasicCoatings.lua` into your `MonsterHunterWilds/reframework/autorun/` directory.
 
 ## Configuration
-Open the REFramework overlay (`Insert`) -> **Script Generated UI** -> **Bow Basic Coatings (ธนูใช้ Coating พื้นฐานทั้งหมด)**:
-- **Close-range Coating (接撃ビン - ใกล้ชิด)** — Enable Close-range Coating on all bows
-- **Power Coating (強撃ビン - พลังโจมตี)** — Enable Power Coating on all bows
-- **Pierce Coating (貫通ビン - ทะลวง)** — Enable Pierce Coating on all bows
+Open the REFramework overlay (`Insert`) -> **Script Generated UI** -> **Bow Basic Coatings**:
+- **Close-range Coating** — Enable Close-range Coating on all bows
+- **Power Coating** — Enable Power Coating on all bows
+- **Pierce Coating** — Enable Pierce Coating on all bows
 
 Settings are saved automatically to `reframework/data/BowBasicCoatings.json`.

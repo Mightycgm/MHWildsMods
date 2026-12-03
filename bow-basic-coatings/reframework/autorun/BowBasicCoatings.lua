@@ -411,21 +411,21 @@ end)
 
 -- UI Settings Window in REFramework
 re.on_draw_ui(function()
-    if imgui.tree_node("Bow Basic Coatings (ธนูใช้ Coating พื้นฐานทั้งหมด)") then
+    if imgui.tree_node("Bow Basic Coatings") then
         imgui.text_colored("MH Wilds - All Bows Basic Coatings Mod", 0xFF66CCFF)
-        imgui.text_colored("เปิดให้ธนูทุกคันสามารถใช้ Coating พื้นฐานได้ตามต้องการ", 0xFFAAAAAA)
+        imgui.text_colored("Enable basic coatings on all bows.", 0xFFAAAAAA)
         imgui.separator()
 
         local changed = false
         local c1, c2, c3
 
-        c1, config.enable_close_range = imgui.checkbox("Close-range Coating (接撃ビン - ใกล้ชิด)", config.enable_close_range)
+        c1, config.enable_close_range = imgui.checkbox("Close-range Coating", config.enable_close_range)
         if c1 then changed = true end
 
-        c2, config.enable_power = imgui.checkbox("Power Coating (強撃ビン - พลังโจมตี)", config.enable_power)
+        c2, config.enable_power = imgui.checkbox("Power Coating", config.enable_power)
         if c2 then changed = true end
 
-        c3, config.enable_pierce = imgui.checkbox("Pierce Coating (貫通ビン - ทะลวง)", config.enable_pierce)
+        c3, config.enable_pierce = imgui.checkbox("Pierce Coating", config.enable_pierce)
         if c3 then changed = true end
 
         if changed then
@@ -433,7 +433,7 @@ re.on_draw_ui(function()
         end
 
         imgui.spacing()
-        imgui.text_colored("* สถานะผิดปกติ (หลับ / อัมพาต / พิษ / ระเบิด) จะคงอยู่เฉพาะธนูที่รองรับตามปกติ ไม่มีการเปลี่ยนแปลง", 0xFF88FF88)
+        imgui.text_colored("* Status coatings (Sleep / Paralysis / Poison / Blast / Exhaust) remain unchanged.", 0xFF88FF88)
 
         imgui.tree_pop()
     end
