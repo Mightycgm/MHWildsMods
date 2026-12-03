@@ -1,4 +1,4 @@
-# Hero's Skill Tweaks (`HerosSkillTweaks.lua`)
+# Xeroc's Skill Tweak (`HerosSkillTweaks.lua`)
 
 Customize **Weapon** and **Armor** skill values in real time in *Monster Hunter Wilds* through a clean, categorized REFramework UI.
 
@@ -15,7 +15,7 @@ Customize **Weapon** and **Armor** skill values in real time in *Monster Hunter 
 
 ## Usage
 1. Launch *Monster Hunter Wilds* and load into a character.
-2. Open REFramework (`Insert`) -> **Script Generated UI** -> **Hero's Skill Tweaks** -> **Open Tweaks Window**.
+2. Open REFramework (`Insert`) -> **Script Generated UI** -> **Xeroc's Skill Tweak** -> **Open Tweaks Window**.
 3. Switch between **Weapon Skills**, **Armor Skills**, **Active**, or **Show Both**, enable the skills you want to tweak, and adjust the sliders.
 4. Use **Reset** on any skill card to restore its vanilla defaults, or uncheck it to revert to vanilla values in-game.
 

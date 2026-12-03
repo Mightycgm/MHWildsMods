@@ -1461,7 +1461,7 @@ local function get_active_count()
 end
 
 re.on_draw_ui(function()
-    if imgui.tree_node("Hero's Skill Tweaks##ref_menu") then
+    if imgui.tree_node("Xeroc's Skill Tweak##ref_menu") then
         if imgui.button("Open Tweaks Window") then
             ui_state.is_window_open = not ui_state.is_window_open
             if ui_state.is_window_open then
@@ -1495,7 +1495,7 @@ re.on_draw_ui(function()
     end
 
     local was_win_open = ui_state.is_window_open
-    ui_state.is_window_open = imgui.begin_window("Hero's Skill Tweaks (Clean Edition)##main_window", ui_state.is_window_open, 0)
+    ui_state.is_window_open = imgui.begin_window("Xeroc's Skill Tweak##main_window", ui_state.is_window_open, 0)
     if was_win_open and not ui_state.is_window_open then
         save_config()
         is_config_dirty = false
@@ -1504,7 +1504,7 @@ re.on_draw_ui(function()
     -- Row 1: Title, Active stats, Font Size, Search Box
     imgui.indent(6)
     local active_cnt = get_active_count()
-    imgui.text_colored("Hero's Skill Tweaks", colors.gold)
+    imgui.text_colored("Xeroc's Skill Tweak", colors.gold)
     imgui.same_line()
     imgui.text("| Active: " .. active_cnt .. " / " .. (#weapon_skills_order + #armor_skills_order))
 

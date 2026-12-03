@@ -30,10 +30,10 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 
 ---
 
-## 2. Hero's Skill Tweaks (`heros-skill-tweaks`)
+## 2. Xeroc's Skill Tweak (`xerocs-skill-tweak`)
 
 ### What is it?
-**Hero's Skill Tweaks** is a REFramework Lua mod that lets you customize **Weapon** and **Armor** skill values in real time inside *Monster Hunter Wilds*. It combines pre-mapped skills (with authentic parameter names and units) with dynamic in-memory skill discovery so every skill in the game can be inspected and tweaked from a clean, categorized UI.
+**Xeroc's Skill Tweak** is a REFramework Lua mod that lets you customize **Weapon** and **Armor** skill values in real time inside *Monster Hunter Wilds*. It combines pre-mapped skills (with authentic parameter names and units) with dynamic in-memory skill discovery so every skill in the game can be inspected and tweaked from a clean, categorized UI.
 
 ### Key Features
 - **All Weapon & Armor Skills** — Pre-configured authentic parameters for major skills plus automatic discovery of all remaining skills from `app.VariousDataManager`.
@@ -48,11 +48,11 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None (`_CatLib` optional for CJK/Unicode font scaling)
 
 ### Quick Installation
-1. Download [`HerosSkillTweaks.lua`](./heros-skill-tweaks/reframework/autorun/HerosSkillTweaks.lua).
+1. Download [`HerosSkillTweaks.lua`](./xerocs-skill-tweak/reframework/autorun/HerosSkillTweaks.lua).
 2. Place it into `<GameFolder>/reframework/autorun/HerosSkillTweaks.lua`.
-3. Launch the game, load your save, and press `Insert` -> **Script Generated UI** -> **Hero's Skill Tweaks** -> **Open Tweaks Window**.
+3. Launch the game, load your save, and press `Insert` -> **Script Generated UI** -> **Xeroc's Skill Tweak** -> **Open Tweaks Window**.
 
-📁 Source & Details: [`heros-skill-tweaks/`](./heros-skill-tweaks)
+📁 Source & Details: [`xerocs-skill-tweak/`](./xerocs-skill-tweak)
 
 ---
 
