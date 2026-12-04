@@ -22,8 +22,8 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None
 
 ### Quick Installation
-1. Download [`EqualDefense.lua`](./equal-defense/reframework/autorun/EqualDefense.lua).
-2. Place it into `<GameFolder>/reframework/autorun/EqualDefense.lua`.
+1. **[Download EqualDefense.zip](https://github.com/Mightycgm/MHWildsMods/raw/main/equal-defense/EqualDefense.zip)** *(one-click download, Fluffy Mod Manager ready)*.
+2. **Fluffy Mod Manager:** Drag and drop `EqualDefense.zip` into Fluffy Mod Manager and toggle it ON — **or Manual:** extract the `reframework/` folder into `<GameFolder>/`.
 3. Launch the game and press `Insert` -> **Script Generated UI** -> **Equal Defense (Less Phys + Less Elem for All)** to configure.
 
 📁 Source & Details: [`equal-defense/`](./equal-defense)
@@ -48,8 +48,8 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None (`_CatLib` optional for CJK/Unicode font scaling)
 
 ### Quick Installation
-1. Download [`XerocsSkillTweak.lua`](./xerocs-skill-tweak/reframework/autorun/XerocsSkillTweak.lua).
-2. Place it into `<GameFolder>/reframework/autorun/XerocsSkillTweak.lua`.
+1. **[Download XerocsSkillTweak.zip](https://github.com/Mightycgm/MHWildsMods/raw/main/xerocs-skill-tweak/XerocsSkillTweak.zip)** *(one-click download, Fluffy Mod Manager ready)*.
+2. **Fluffy Mod Manager:** Drag and drop `XerocsSkillTweak.zip` into Fluffy Mod Manager and toggle it ON — **or Manual:** extract the `reframework/` folder into `<GameFolder>/`.
 3. Launch the game, load your save, and press `Insert` -> **Script Generated UI** -> **Xeroc's Skill Tweak** -> **Open Tweaks Window**.
 
 📁 Source & Details: [`xerocs-skill-tweak/`](./xerocs-skill-tweak)
@@ -74,8 +74,8 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None
 
 ### Quick Installation
-1. Download [`BowBasicCoatings.lua`](./bow-basic-coatings/reframework/autorun/BowBasicCoatings.lua).
-2. Place it into `<GameFolder>/reframework/autorun/BowBasicCoatings.lua`.
+1. **[Download BowBasicCoatings.zip](https://github.com/Mightycgm/MHWildsMods/raw/main/bow-basic-coatings/BowBasicCoatings.zip)** *(one-click download, Fluffy Mod Manager ready)*.
+2. **Fluffy Mod Manager:** Drag and drop `BowBasicCoatings.zip` into Fluffy Mod Manager and toggle it ON — **or Manual:** extract the `reframework/` folder into `<GameFolder>/`.
 3. Launch the game and press `Insert` -> **Script Generated UI** -> **Bow Basic Coatings** to toggle each coating.
 
 📁 Source & Details: [`bow-basic-coatings/`](./bow-basic-coatings)
@@ -100,8 +100,8 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 - **Dependencies:** None
 
 ### Quick Installation
-1. Download [`ElementPhialStun.lua`](./element-phial-stun/reframework/autorun/ElementPhialStun.lua).
-2. Place it into `<GameFolder>/reframework/autorun/ElementPhialStun.lua`.
+1. **[Download ElementPhialStun.zip](https://github.com/Mightycgm/MHWildsMods/raw/main/element-phial-stun/ElementPhialStun.zip)** *(one-click download, Fluffy Mod Manager ready)*.
+2. **Fluffy Mod Manager:** Drag and drop `ElementPhialStun.zip` into Fluffy Mod Manager and toggle it ON — **or Manual:** extract the `reframework/` folder into `<GameFolder>/`.
 3. Launch the game and press `Insert` -> **Script Generated UI** -> **Element Phial Stun (Charge Blade)** to configure.
 
 📁 Source & Details: [`element-phial-stun/`](./element-phial-stun)
@@ -110,5 +110,6 @@ A collection of lightweight **REFramework** Lua mods and quality-of-life tweaks 
 
 ## General Installation
 
-All REFramework Lua mods in this repository follow the standard `reframework/autorun/` layout:
-- Copy the `reframework/` folder from any mod directory directly into your `MonsterHunterWilds/` game folder (or install via **Fluffy Mod Manager**).
+All REFramework Lua mods in this repository support both **Fluffy Mod Manager** and manual installation:
+- **Fluffy Mod Manager:** Click any mod's `.zip` download link above, then drag and drop the `.zip` directly into Fluffy Mod Manager (`modinfo.ini` + `reframework/autorun/` included).
+- **Manual Installation:** Extract the `reframework/` folder from the `.zip` (or copy it from the mod directory) directly into your `MonsterHunterWilds/` game folder.

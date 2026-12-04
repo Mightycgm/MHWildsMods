@@ -10,8 +10,9 @@ Customize **Weapon** and **Armor** skill values in real time in *Monster Hunter 
 - **Seamless Auto-Save** — Automatically saves enabled states, slider values, and UI preferences to `reframework/data/XerocsSkillTweak.json` immediately on toggles/resets/window close and debounced (0.5s) on slider adjustments.
 
 ## Installation
-1. Copy `reframework/autorun/XerocsSkillTweak.lua` into your `MonsterHunterWilds/reframework/autorun/` directory.
-2. *(Optional)* Install `_CatLib` for enhanced CJK/Unicode font scaling and skill name lookup.
+1. **[Download XerocsSkillTweak.zip](https://github.com/Mightycgm/MHWildsMods/raw/main/xerocs-skill-tweak/XerocsSkillTweak.zip)** (Fluffy Mod Manager ready).
+2. **Fluffy Mod Manager:** Drag and drop `XerocsSkillTweak.zip` into Fluffy Mod Manager and enable it — **or Manual:** extract `reframework/autorun/XerocsSkillTweak.lua` into your `MonsterHunterWilds/reframework/autorun/` directory.
+3. *(Optional)* Install `_CatLib` for enhanced CJK/Unicode font scaling and skill name lookup.
 
 ## Usage
 1. Launch *Monster Hunter Wilds* and load into a character.
