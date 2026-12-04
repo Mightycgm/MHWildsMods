@@ -188,7 +188,7 @@ register_known_skill({
 register_known_skill({
     key = "quicksheathe",
     name = "Quick Sheathe",
-    category = "weapon",
+    category = "armor",
     slider_values = {140, 0, 0, 0},
     labels = {
         "Sheathing Speed",
@@ -347,7 +347,7 @@ register_known_skill({
 register_known_skill({
     key = "flayer",
     name = "Flayer",
-    category = "weapon",
+    category = "armor",
     slider_values = {130, 200, 0, 0},
     labels = {
         "Wound Damage",
@@ -374,7 +374,7 @@ register_known_skill({
 register_known_skill({
     key = "attackboost",
     name = "Attack Boost",
-    category = "armor",
+    category = "weapon",
     slider_values = {104, 9, 0, 0},
     labels = {
         "Atk Multiplier (Lv4+)",
@@ -397,7 +397,7 @@ register_known_skill({
 register_known_skill({
     key = "criticaleye",
     name = "Critical Eye",
-    category = "armor",
+    category = "weapon",
     slider_values = {20, 0, 0, 0},
     labels = {
         "Affinity (Crit Rate)",
@@ -420,7 +420,7 @@ register_known_skill({
 register_known_skill({
     key = "criticalboost",
     name = "Critical Boost",
-    category = "armor",
+    category = "weapon",
     slider_values = {140, 0, 0, 0},
     labels = {
         "Critical Hit Dmg",
@@ -712,7 +712,7 @@ register_known_skill({
     labels = {
         "Minor Tremor",
         "Major Tremor",
-        "Unused",
+        "Heavy Tremor",
         "Unused"
     },
     units = {"%d", "%d", "%d", "%d"},
@@ -1123,12 +1123,16 @@ local function discover_all_game_skills()
         end
     end
 
+    local category_synced = false
+
     -- Associate live game objects for known skills & discover any other skills
     for _, common in pairs(common_array) do
         local sid = common._skillId
+        if sid and sid ~= 0 then
         local cat = common._skillCategory
         -- Category: 3 = Weapon, 0, 1, 2 = Armor / Series / Group
         local is_weapon = (cat == 3)
+        local true_cat = is_weapon and "weapon" or "armor"
         local levels_raw = skill_data_by_id[sid]
 
         if levels_raw and #levels_raw > 0 then
@@ -1146,6 +1150,10 @@ local function discover_all_game_skills()
             end
 
             if matched_known then
+                if matched_known.category ~= true_cat then
+                    matched_known.category = true_cat
+                    category_synced = true
+                end
                 if official_explain and official_explain ~= "" then
                     matched_known.explain = official_explain
                 end
@@ -1179,6 +1187,8 @@ local function discover_all_game_skills()
                     skill_name = (is_weapon and "Weapon Skill #" or "Armor Skill #") .. tostring(sid)
                 end
 
+                local upper_name = string.upper(skill_name)
+                if upper_name ~= "NONE" and upper_name ~= "-" then
                 local dyn_key = "skill_" .. tostring(sid)
                 local max_lvl_raw = levels_raw[#levels_raw]
                 local def_vals = {0, 0, 0, 0}
@@ -1224,7 +1234,7 @@ local function discover_all_game_skills()
                 local dyn_skill = {
                     key = dyn_key,
                     name = skill_name,
-                    category = is_weapon and "weapon" or "armor",
+                    category = true_cat,
                     slider_values = {def_vals[1], def_vals[2], def_vals[3], def_vals[4]},
                     default_max_values = {def_vals[1], def_vals[2], def_vals[3], def_vals[4]},
                     labels = dyn_labels,
@@ -1235,8 +1245,37 @@ local function discover_all_game_skills()
                     bound = true
                 }
                 register_known_skill(dyn_skill)
+                end
             end
         end
+        end
+    end
+
+    if category_synced then
+        local new_w, new_a = {}, {}
+        local seen = {}
+        for _, key in ipairs(weapon_skills_order) do
+            if skills[key] and not seen[key] then
+                seen[key] = true
+                if skills[key].category == "weapon" then
+                    table.insert(new_w, key)
+                else
+                    table.insert(new_a, key)
+                end
+            end
+        end
+        for _, key in ipairs(armor_skills_order) do
+            if skills[key] and not seen[key] then
+                seen[key] = true
+                if skills[key].category == "weapon" then
+                    table.insert(new_w, key)
+                else
+                    table.insert(new_a, key)
+                end
+            end
+        end
+        weapon_skills_order = new_w
+        armor_skills_order = new_a
     end
 
     load_config()
@@ -1610,9 +1649,14 @@ re.on_draw_ui(function()
             if imgui.button("Disable All Weapon##w_dis") then set_category_enabled("weapon", false) end
             imgui.unindent(6)
             imgui.spacing()
+        elseif ui_state.view_mode == "active" then
+            imgui.indent(6)
+            imgui.text_colored("=== [ ACTIVE WEAPON SKILLS ] ===", colors.weapon_header)
+            imgui.unindent(6)
+            imgui.spacing()
         end
 
-        local w_h = (ui_state.view_mode == "all") and 380 or 0
+        local w_h = (ui_state.view_mode == "all" and 380) or (ui_state.view_mode == "active" and 340) or 0
         imgui.begin_child_window("weapon_scroll_box", {0, w_h}, true)
         if imgui.begin_table("weapon_grid_table", 3, 0) then
             for _, key in ipairs(weapon_skills_order) do
