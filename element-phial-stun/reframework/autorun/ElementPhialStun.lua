@@ -58,8 +58,51 @@ end
 re.on_config_save(save_config)
 
 -- ------------------------------------------------------------------------------
--- Helper: Get Local Master Hunter Character & Weapon
+-- Helper: Safe Field Access & Local Master Hunter
 -- ------------------------------------------------------------------------------
+local field_exists_cache = {}
+
+local function has_field(obj, field_name)
+    if not obj then return false end
+    local ok, td = pcall(function() return obj:get_type_definition() end)
+    if not ok or not td then return false end
+
+    local type_name = td:get_full_name()
+    local cache = field_exists_cache[type_name]
+    if not cache then
+        cache = {}
+        field_exists_cache[type_name] = cache
+    end
+
+    local cached = cache[field_name]
+    if cached ~= nil then return cached end
+
+    local cur = td
+    local found = false
+    while cur do
+        if cur:get_field(field_name) then
+            found = true
+            break
+        end
+        cur = cur:get_parent_type()
+    end
+    cache[field_name] = found
+    return found
+end
+
+local function safe_get_field(obj, field_name)
+    if not has_field(obj, field_name) then return nil end
+    local ok, val = pcall(function() return obj:get_field(field_name) end)
+    if ok then return val end
+    return nil
+end
+
+local function safe_set_field(obj, field_name, value)
+    if not has_field(obj, field_name) then return false end
+    local ok = pcall(function() obj:set_field(field_name, value) end)
+    return ok
+end
+
 local function get_master_hunter()
     local ok, hunter = pcall(function()
         local player_manager = sdk.get_managed_singleton("app.PlayerManager")
@@ -91,19 +134,18 @@ if wp09_shell_type then
 
                 -- Remap element collider IDs to grenade collider IDs
                 if g_oc then
-                    pcall(function() param:set_field("_AttrColID", g_oc) end)
-                    pcall(function() param:set_field("_OverChargedAttrColID", g_oc) end)
+                    safe_set_field(param, "_AttrColID", g_oc)
+                    safe_set_field(param, "_OverChargedAttrColID", g_oc)
                 end
                 if g_cd then
-                    pcall(function() param:set_field("_ComboDischarge_AttrColID", g_cd) end)
+                    safe_set_field(param, "_ComboDischarge_AttrColID", g_cd)
                 end
                 if g_cd_oc then
-                    pcall(function() param:set_field("_ComboDischarge_OC_AttrColID", g_cd_oc) end)
+                    safe_set_field(param, "_ComboDischarge_OC_AttrColID", g_cd_oc)
                 end
 
                 -- Force BinType to Grenade (0) to enable stun pipeline
-                pcall(function() this:set_field("_BinType", 0) end)
-                pcall(function() this._BinType = 0 end)
+                safe_set_field(this, "_BinType", 0)
             end
         end, nil)
     end
@@ -178,12 +220,10 @@ local function process_charge_blade_hit(hit_info, source_tag, calling_hunter)
     local final_exhaust = base_exhaust * config.exhaust_multiplier
 
     -- Apply Stun & Exhaust to AttackData
-    pcall(function() attack_data:set_field("_StunDamage", final_stun) end)
-    pcall(function() attack_data._StunDamage = final_stun end)
+    safe_set_field(attack_data, "_StunDamage", final_stun)
 
     if config.enable_exhaust then
-        pcall(function() attack_data:set_field("_StaminaDamage", final_exhaust) end)
-        pcall(function() attack_data._StaminaDamage = final_exhaust end)
+        safe_set_field(attack_data, "_StaminaDamage", final_exhaust)
     end
 
     -- --------------------------------------------------------------------------
@@ -196,36 +236,29 @@ local function process_charge_blade_hit(hit_info, source_tag, calling_hunter)
     -- 2. Preserve & Enforce Elemental Damage on Phial Explosions:
     -- Enable _UseStatusAttrPower so weapon's element scales into phials.
     -- --------------------------------------------------------------------------
+    local target_attr_rate = nil
     if is_shell then
-        pcall(function() attack_data:set_field("_UseStatusAttrPower", true) end)
-        pcall(function() attack_data._UseStatusAttrPower = true end)
+        safe_set_field(attack_data, "_UseStatusAttrPower", true)
 
-        local current_attr_rate = 0
-        pcall(function() current_attr_rate = attack_data:get_field("_StatusAttrRate") or 0 end)
-        local target_attr_rate
+        local current_attr_rate = safe_get_field(attack_data, "_StatusAttrRate") or 0
         if current_attr_rate > 0.001 then
             target_attr_rate = current_attr_rate * (config.element_multiplier or 1.0)
         else
             target_attr_rate = base_attr_rate * (config.element_multiplier or 1.0)
         end
-        pcall(function() attack_data:set_field("_StatusAttrRate", target_attr_rate) end)
-        pcall(function() attack_data._StatusAttrRate = target_attr_rate end)
+        safe_set_field(attack_data, "_StatusAttrRate", target_attr_rate)
     end
 
     -- Mirror to DamageAttackData if present
     if damage_attack_data then
-        pcall(function() damage_attack_data:set_field("_StunDamage", final_stun) end)
-        pcall(function() damage_attack_data._StunDamage = final_stun end)
+        safe_set_field(damage_attack_data, "_StunDamage", final_stun)
         if config.enable_exhaust then
-            pcall(function() damage_attack_data:set_field("_StaminaDamage", final_exhaust) end)
-            pcall(function() damage_attack_data._StaminaDamage = final_exhaust end)
+            safe_set_field(damage_attack_data, "_StaminaDamage", final_exhaust)
         end
         if is_shell then
-            pcall(function() damage_attack_data:set_field("_UseStatusAttrPower", true) end)
-            pcall(function() damage_attack_data._UseStatusAttrPower = true end)
-            local final_rate = attack_data:get_field("_StatusAttrRate") or (base_attr_rate * (config.element_multiplier or 1.0))
-            pcall(function() damage_attack_data:set_field("_StatusAttrRate", final_rate) end)
-            pcall(function() damage_attack_data._StatusAttrRate = final_rate end)
+            safe_set_field(damage_attack_data, "_UseStatusAttrPower", true)
+            local final_rate = safe_get_field(attack_data, "_StatusAttrRate") or target_attr_rate or (base_attr_rate * (config.element_multiplier or 1.0))
+            safe_set_field(damage_attack_data, "_StatusAttrRate", final_rate)
         end
     end
 end
@@ -238,6 +271,27 @@ if shell_col_hit_type then
     local ev_attack_pre_process = shell_col_hit_type:get_method("evAttackPreProcess(app.HitInfo)")
     if ev_attack_pre_process then
         sdk.hook(ev_attack_pre_process, function(args)
+            local this = sdk.to_managed_object(args[2])
+            if this then
+                local ok, is_master_shell = pcall(function()
+                    local owner = this:get_Owner()
+                    if not owner then return true end
+                    local shell_base = owner:call("getComponent(System.Type)", sdk.typeof("ace.ShellBase"))
+                    if not shell_base then return true end
+                    local shell_owner = shell_base:get_ShellOwner()
+                    if not shell_owner then return true end
+                    local t = shell_owner:get_Transform()
+                    for _ = 1, 100 do
+                        local parent = t and t:get_Parent()
+                        if parent then t = parent else break end
+                    end
+                    local actual_owner = t and t:get_GameObject()
+                    if not actual_owner then return true end
+                    return actual_owner:get_Name() == "MasterPlayer"
+                end)
+                if ok and not is_master_shell then return end
+            end
+
             local hit_info = sdk.to_managed_object(args[3])
             process_charge_blade_hit(hit_info, "mcShellColHit", nil)
         end, nil)
